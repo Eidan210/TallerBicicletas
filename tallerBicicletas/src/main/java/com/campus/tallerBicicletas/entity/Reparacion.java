@@ -39,7 +39,8 @@ public class Reparacion {
         this.descripcion = descripcion;
         this.costo = costo;
         this.ingreso = ingreso;
-        this.entregada = true;
+        this.entregada = entregada;
+        this.cliente = cliente;
     }
 
     public void asignarCliente(Cliente cliente){

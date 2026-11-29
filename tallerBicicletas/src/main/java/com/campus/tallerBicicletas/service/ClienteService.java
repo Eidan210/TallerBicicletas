@@ -9,23 +9,23 @@ import com.campus.tallerBicicletas.repository.ClienteRepository;
 import com.campus.tallerBicicletas.repository.ReparacionesRepository;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
 @Service
 @Validated
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class ClienteService {
     private final ClienteRepository clienteRepository;
     private final ReparacionesRepository reparacionesRepository;
 
-    public ClienteService(ClienteRepository clienteRepository, ReparacionesRepository reparacionesRepository) {
-        this.clienteRepository = clienteRepository;
-        this.reparacionesRepository = reparacionesRepository;
-    }
 
     @Transactional
     public ClienteResponse crear(@NotNull @Valid ClienteRequest request){
@@ -33,6 +33,13 @@ public class ClienteService {
         Cliente guardado = clienteRepository.save(cliente);
 
         return toResponse(guardado);
+    }
+
+    public ClienteResponse buscarPorId(Long id){
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
+
+        return toResponse(cliente);
     }
 
     public List<ReparacionResponse> buscarPorReparacionesPendientes(Long id){
