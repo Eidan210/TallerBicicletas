@@ -28,6 +28,11 @@ public class Cliente {
     @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Reparacion> reparaciones = new ArrayList<>();
 
+    public void agregarReparacion(Reparacion reparacion){
+        reparaciones.add(reparacion);
+        reparacion.asignarCliente(this);
+    }
+
     public Cliente(String nombre, String email) {
         this.nombre = nombre;
         this.email = email;
