@@ -49,6 +49,20 @@ public class ClienteService {
                 .toList();
     }
 
+    public List<ClienteResponse> listar(){
+         return clienteRepository.findAll()
+                 .stream()
+                 .map(this::toResponse)
+                 .toList();
+    }
+
+    @Transactional
+    public void eliminar(Long id){
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
+        clienteRepository.delete(cliente);
+    }
+
     private ClienteResponse toResponse(Cliente cliente){
         return new ClienteResponse(cliente.getId(), cliente.getNombre(), cliente.getEmail());
     }
