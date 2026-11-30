@@ -11,6 +11,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -62,6 +63,15 @@ public class ClienteService {
                 .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
         clienteRepository.delete(cliente);
     }
+
+    @Transactional
+    public ClienteResponse actualizar(Long id, ClienteRequest request){
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe cliente por este ID: "+id));
+        cliente.actualizar(request.nombre(),request.email());
+        return toResponse(cliente);
+    }
+
 
     private ClienteResponse toResponse(Cliente cliente){
         return new ClienteResponse(cliente.getId(), cliente.getNombre(), cliente.getEmail());

@@ -33,6 +33,14 @@ public class Cliente {
         reparacion.asignarCliente(this);
     }
 
+    public void actualizar(String nombre, String email){
+        if(nombre == null || email == null){
+            throw new IllegalArgumentException("El cliente a actualizar no puede estar vacio");
+        }
+        this.nombre = nombre;
+        this.email = email;
+    }
+
     public Cliente(String nombre, String email) {
         this.nombre = nombre;
         this.email = email;
