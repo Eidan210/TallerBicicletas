@@ -2,16 +2,12 @@ package com.campus.tallerBicicletas.service;
 
 import com.campus.tallerBicicletas.dto.ClienteRequest;
 import com.campus.tallerBicicletas.dto.ClienteResponse;
-import com.campus.tallerBicicletas.dto.ReparacionResponse;
 import com.campus.tallerBicicletas.entity.Cliente;
-import com.campus.tallerBicicletas.entity.Reparacion;
 import com.campus.tallerBicicletas.repository.ClienteRepository;
-import com.campus.tallerBicicletas.repository.ReparacionesRepository;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -25,7 +21,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ClienteService {
     private final ClienteRepository clienteRepository;
-    private final ReparacionesRepository reparacionesRepository;
 
 
     @Transactional
@@ -41,13 +36,6 @@ public class ClienteService {
                 .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
 
         return toResponse(cliente);
-    }
-
-    public List<ReparacionResponse> buscarPorReparacionesPendientes(Long id){
-        return reparacionesRepository.findByClienteIdAndEntregadaFalse(id)
-                .stream()
-                .map(this::toResponse)
-                .toList();
     }
 
     public List<ClienteResponse> listar(){
@@ -75,16 +63,5 @@ public class ClienteService {
 
     private ClienteResponse toResponse(Cliente cliente){
         return new ClienteResponse(cliente.getId(), cliente.getNombre(), cliente.getEmail());
-    }
-
-    private ReparacionResponse toResponse(Reparacion reparacion){
-        return new ReparacionResponse(
-                reparacion.getId(),
-                reparacion.getCliente().getNombre(),
-                reparacion.getDescripcion(),
-                reparacion.getCosto(),
-                reparacion.getIngreso(),
-                reparacion.isEntregada()
-        );
     }
 }

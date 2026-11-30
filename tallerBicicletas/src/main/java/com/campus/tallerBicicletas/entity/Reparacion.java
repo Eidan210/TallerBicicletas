@@ -35,12 +35,11 @@ public class Reparacion {
     @JoinColumn(name = "cliente_id")
     private Cliente cliente;
 
-    public Reparacion(String descripcion, BigDecimal costo, LocalDate ingreso, boolean entregada, Cliente cliente) {
+    public Reparacion(String descripcion, BigDecimal costo) {
         this.descripcion = descripcion;
         this.costo = costo;
-        this.ingreso = ingreso;
-        this.entregada = entregada;
-        this.cliente = cliente;
+        this.ingreso = LocalDate.now();
+        this.entregada = false;
     }
 
     public void asignarCliente(Cliente cliente){
