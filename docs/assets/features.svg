@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 222" width="1000" height="222" role="img" aria-labelledby="t d">
+  <title id="t">Lo que hace la API</title>
+  <desc id="d">Clientes, reparaciones, relación uno a muchos y respuestas HTTP</desc>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+    .card { fill: #ffffff; stroke: #d1d5db; }
+    .name { fill: #111827; font-size: 22px; font-weight: 700; }
+    .item { fill: #4b5563; font-size: 15px; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #161b22; stroke: #30363d; }
+      .name { fill: #f0f6fc; }
+      .item { fill: #9ca3af; }
+    }
+  </style>
+  <g transform="translate(4.0 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#2563eb"/>
+    <circle cx="44" cy="62" r="22" fill="#2563eb"/>
+    <circle cx="44" cy="55" r="6.5" fill="#fff"/><path d="M31 75 C31 66 57 66 57 75 Z" fill="#fff"/>
+    <text class="name" x="76" y="70">Clientes</text>
+    <g class="item">
+      <text x="24" y="120">CRUD completo</text>
+      <text x="24" y="148">nombre validado</text>
+      <text x="24" y="176">correo único</text>
+    </g>
+  </g>
+  <g transform="translate(256.0 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#15803d"/>
+    <circle cx="44" cy="62" r="22" fill="#15803d"/>
+    <rect x="35" y="52" width="18" height="22" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="39" y="48" width="10" height="7" rx="2" fill="#fff"/>
+    <text class="name" x="76" y="70">Reparaciones</text>
+    <g class="item">
+      <text x="24" y="120">Descripción y costo</text>
+      <text x="24" y="148">fecha de ingreso</text>
+      <text x="24" y="176">por cliente</text>
+    </g>
+  </g>
+  <g transform="translate(508.0 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#7c3aed"/>
+    <circle cx="44" cy="62" r="22" fill="#7c3aed"/>
+    <ellipse cx="44" cy="52" rx="11" ry="4.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M33 52 V72 C33 77 55 77 55 72 V52 M33 62 C33 67 55 67 55 62" fill="none" stroke="#fff" stroke-width="2.2"/>
+    <text class="name" x="76" y="70">Relación</text>
+    <g class="item">
+      <text x="24" y="120">Uno a muchos</text>
+      <text x="24" y="148">sincronizada</text>
+      <text x="24" y="176">borrado en cascada</text>
+    </g>
+  </g>
+  <g transform="translate(760.0 4)">
+    <rect class="card" width="232" height="206" rx="14"/>
+    <path d="M14 0 H218 A14 14 0 0 1 232 14 V18 H0 V14 A14 14 0 0 1 14 0 Z" fill="#d97706"/>
+    <circle cx="44" cy="62" r="22" fill="#d97706"/>
+    <path d="M33 63 L41 71 L56 54" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="name" x="76" y="70">HTTP</text>
+    <g class="item">
+      <text x="24" y="120">201 con Location</text>
+      <text x="24" y="148">204 al borrar</text>
+      <text x="24" y="176">404 si no existe</text>
+    </g>
+  </g>
+</svg>

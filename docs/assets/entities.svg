@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="1000" height="200" role="img" aria-labelledby="t d">
+  <title id="t">Modelo de datos</title>
+  <desc id="d">Un cliente tiene muchas reparaciones</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="tip" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+    .card { fill: #ffffff; stroke: #d1d5db; }
+    .name { fill: #ffffff; font-size: 18px; font-weight: 700; text-anchor: middle; }
+    .field { fill: #374151; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .rel { fill: #6b7280; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .line { stroke: #9ca3af; stroke-width: 2; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #161b22; stroke: #30363d; }
+      .field { fill: #c9d1d9; }
+      .rel { fill: #9ca3af; }
+      .line { stroke: #6b7280; }
+    }
+  </style>
+  <path class="line" d="M478 30 H522"/>
+  <text class="rel" x="500" y="22">1 : N</text>
+  <g transform="translate(4 4)">
+    <rect class="card" width="474" height="192" rx="12"/>
+    <path d="M12 0 H462 A12 12 0 0 1 474 12 V44 H0 V12 A12 12 0 0 1 12 0 Z" fill="#336791"/>
+    <text class="name" x="237" y="29">Cliente</text>
+    <text class="field" x="16" y="74">nombre</text>
+    <text class="field" x="16" y="100">email (único)</text>
+  </g>
+  <g transform="translate(522 4)">
+    <rect class="card" width="474" height="192" rx="12"/>
+    <path d="M12 0 H462 A12 12 0 0 1 474 12 V44 H0 V12 A12 12 0 0 1 12 0 Z" fill="#336791"/>
+    <text class="name" x="237" y="29">Reparacion</text>
+    <text class="field" x="16" y="74">descripcion</text>
+    <text class="field" x="16" y="100">costo</text>
+    <text class="field" x="16" y="126">ingreso</text>
+    <text class="field" x="16" y="152">entregada</text>
+  </g>
+</svg>

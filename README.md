@@ -32,11 +32,18 @@ Lo hice como **simulacro de examen** del curso de Spring Boot en Campuslands, pa
 
 ## Funciones
 
+<img src="docs/assets/features.svg" alt="Clientes, reparaciones, relación uno a muchos y respuestas HTTP" width="100%"/>
+
+<details>
+<summary><b>Ver todas las funciones</b></summary>
+
 - **CRUD de clientes** con validación del nombre y del correo, que además es único.
 - **Registro de reparaciones** de un cliente, con descripción, costo y fecha de ingreso.
 - **Relación uno a muchos** entre `Cliente` y `Reparacion`, sincronizada en los dos lados y con borrado en cascada.
 - **Respuestas HTTP correctas:** `201 Created` con cabecera `Location`, `204 No Content` al borrar y `404` cuando el cliente no existe.
 - **DTOs** (records) para las peticiones y las respuestas, así la API no expone las entidades.
+
+</details>
 
 ## Endpoints
 
@@ -80,6 +87,8 @@ POST /api/reparaciones/1/reparaciones
 
 ## Modelo de datos
 
+<img src="docs/assets/entities.svg" alt="Cliente y Reparacion, relación uno a muchos" width="100%"/>
+
 | Entidad | Campos | Relación |
 |---|---|---|
 | `Cliente` | `nombre`, `email` (único) | Tiene muchas reparaciones |
@@ -95,6 +104,8 @@ tallerBicicletas/src/main/java/com/campus/tallerBicicletas
 ├── entity/       Cliente, Reparacion
 └── dto/          peticiones y respuestas (records)
 ```
+
+<img src="docs/assets/architecture.svg" alt="Controller, Service, Repository y PostgreSQL" width="100%"/>
 
 ## Instalación
 
